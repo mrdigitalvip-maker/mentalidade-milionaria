@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentalidade Milionária • Página Oficial</title>
+
+<style>
+:root {
+  --bg: #0b0b10;
+  --card: #12121a;
+  --text: #ffffff;
+  --text-sec: #c7c7c7;
+  --gradient1: #ec4899;
+  --gradient2: #fb923c;
+  --accent: #8b5cf6;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --text: #000000;
+    --text-sec: #444;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ANIMAÇÕES */
+.fadeInUp { animation: fadeInUp 1.2s ease forwards; opacity: 0; }
+@keyframes fadeInUp {
+  0% {opacity: 0; transform: translateY(40px) scale(0.95);}
+  100% {opacity: 1; transform: translateY(0) scale(1);}
+}
+.glow {animation: glow 2s infinite alternate;}
+@keyframes glow {
+  from {text-shadow: 0 0 10px var(--gradient1);}
+  to {text-shadow: 0 0 20px var(--gradient2);}
+}
+
+/* BOTÃO FLUTUANTE */
+.float-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 14px 24px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, var(--gradient1), var(--gradient2));
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 0 25px rgba(255, 120, 90, 0.7);
+  text-decoration: none;
+  z-index: 999;
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+.float-btn:hover { transform: scale(1.05); }
+
+/* CABEÇALHO */
+header {
+  padding: 22px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--gradient1), var(--gradient2));
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: glow 2s infinite alternate;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 70px 20px 40px;
+}
+.hero h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--gradient1), var(--gradient2));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.hero p {
+  margin-top: 18px;
+  color: var(--text-sec);
+  font-size: 1.1rem;
+}
+.btn-main {
+  background: linear-gradient(90deg, var(--gradient1), var(--gradient2));
+  padding: 16px 34px;
+  margin-top: 30px;
+  border-radius: 14px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 120, 90, 0.5);
+}
+
+/* SESSÕES */
+section {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 0 28px rgba(0,0,0,0.2);
+}
+h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--gradient1));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* LISTAS */
+ul { list-style: none; margin-top: 12px; }
+ul li {
+  margin: 10px 0;
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.4em;
+  font-weight: 500;
+}
+ul li::before {
+  content: "✔ ";
+  color: var(--gradient2);
+}
+
+/* PLANOS */
+.card-plan {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 24px;
+  margin: 18px 0;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: 0.3s;
+}
+.card-plan:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(217,70,239,0.25);
+}
+.price {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 14px 0;
+  background: linear-gradient(90deg, var(--gradient1), var(--gradient2));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.btn-plan {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 16px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, var(--gradient1), var(--accent));
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* DEPOIMENTOS */
+.testimonial {
+  background: rgba(255,255,255,0.05);
+  padding: 16px;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.rating {
+  color: #FFD700;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+/* RESULTADOS */
+.result-img {
+  width: 100%;
+  border-radius: 14px;
+  margin: 12px 0;
+  box-shadow: 0 0 25px rgba(0,0,0,0.45);
+}
+
+/* RODAPÉ */
+footer {
+  text-align: center;
+  color: var(--text-sec);
+  font-size: .9rem;
+  padding: 40px 0;
+  margin-top: 60px;
+}
+</style>
+</head>
+<body>
+
+<a class="float-btn" href="#planos">COMEÇAR →</a>
+
+<header class="fadeInUp">
+  <div class="logo">MENTALIDADE MILIONÁRIA</div>
+</header>
+
+<section class="hero fadeInUp">
+  <h1>A Virada Que Você Precisa Começa Aqui</h1>
+  <p>Transforme sua rotina com clareza, ação diária e mentalidade forte.  
+  Um método direto, comprovado e acessível.</p>
+  <button class="btn-main" onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})">Quero Começar →</button>
+</section>
+
+<section id="porque" class="fadeInUp">
+  <h2>Por Que Funciona</h2>
+  <ul>
+    <li>Baseado em comportamentos reais de alta performance.</li>
+    <li>Não depende de motivação — ensina execução prática.</li>
+    <li>Transforma hábitos mentais e físicos simultaneamente.</li>
+    <li>Usado por empreendedores e criadores com resultados reais.</li>
+    <li>Projetado para quem quer constância e não apenas empolgação.</li>
+  </ul>
+</section>
+
+<section id="beneficios" class="fadeInUp">
+  <h2>O Que Você Vai Aprender</h2>
+  <ul>
+    <li>Construir disciplina mesmo sem motivação.</li>
+    <li>Criar uma rotina sólida que empurra você para frente.</li>
+    <li>Eliminar distrações e focar no que realmente importa.</li>
+    <li>Tomar decisões com clareza e confiança.</li>
+    <li>Transformar hábitos simples em resultados reais.</li>
+  </ul>
+</section>
+
+<section id="resultados" class="fadeInUp">
+  <h2>Resultados Reais</h2>
+  <p style="color:var(--text-sec); margin-top:10px;">Pessoas aplicando o método e vendo resultados em poucos dias.</p>
+  <img src="foto1.jpg" class="result-img">
+  <img src="foto2.jpg" class="result-img">
+  <img src="foto3.jpg" class="result-img">
+  <img src="foto4.jpg" class="result-img">
+</section>
+
+<section id="depoimentos" class="fadeInUp">
+  <h2>Avaliações Reais</h2>
+  <div class="testimonial"><div class="rating">★★★★★</div>“Nunca tive tanta clareza na vida. Em poucos dias já estava fazendo o dobro.”<br><small>— Lucas Pereira</small></div>
+  <div class="testimonial"><div class="rating">★★★★★</div>“Não é papo motivacional. É PRÁTICO. Funcionou comigo.”<br><small>— Beatriz M.</small></div>
+  <div class="testimonial"><div class="rating">★★★★★</div>“Melhor investimento do ano. Simples, direto e transformador.”<br><small>— Rafael G.</small></div>
+</section>
+
+<section id="planos" class="fadeInUp">
+  <h2>Escolha Sua Evolução</h2>
+  <div class="card-plan"><h3>🔥 Oferta Principal — Mentalidade Milionária Completa</h3><div class="price">R$ 29,98</div><p>O método completo com todos os passos para disciplina, clareza e rotina de execução.</p><a class="btn-plan" href="https://pay.cakto.com.br/4vmoudi_591503" target="_blank">Acessar Oferta</a></div>
+  <div class="card-plan"><h3>💎 Mini Oferta — Começo Rápido</h3><div class="price">R$ 19,98</div><p>Passos essenciais para iniciar imediatamente, mesmo começando do zero.</p><a class="btn-plan" href="https://pay.cakto.com.br/oe665n9" target="_blank">Quero Começar</a></div>
+  <div class="card-plan"><h3>🚀 Pack de Vídeos Motivacionais</h3><div class="price">R$ 9,99</div><p>Vídeos exclusivos para reforçar seu foco e disciplina ao longo do dia.</p><a class="btn-plan" href="https://pay.cakto.com.br/3dqovsu_546062" target="_blank">Baixar Agora</a></div>
+</section>
+
+<footer>© 2025 • Mentalidade Milionária — Todos os direitos reservados.</footer>
+
+</body>
+</html>
